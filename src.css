@@ -1,0 +1,410 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+@media (orientation: portrait) and (max-aspect-ratio: 10/16) {
+  .invitation-shell {
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  .invitation-bottom-controls {
+    width: 100vw;
+    max-width: 100vw;
+    padding-inline: 8px;
+  }
+
+  .invitation-bottom-actions {
+    gap: 4px;
+  }
+
+  .invitation-language-button,
+  .invitation-replay-button,
+  .invitation-custom-button {
+    min-height: 36px;
+  }
+
+  .opening-plaque {
+    width: max-content;
+    transform: translate(-50%, -50%) scale(var(--plaque-scale, 1)) !important;
+  }
+
+  .hero-stage {
+    min-height: 100dvh;
+    height: 100dvh;
+  }
+
+  .hero-copy {
+    padding-top: 58px;
+  }
+
+  .hero-name {
+    font-size: 44px;
+  }
+
+  .opening-door-stage,
+  .invitation-top-controls {
+    width: 100vw;
+    max-width: 100vw;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 260px) {
+  .invitation-language-button,
+  .invitation-replay-button,
+  .invitation-custom-button {
+    width: 36px;
+    padding-inline: 0;
+    justify-content: center;
+  }
+
+  .invitation-language-button span,
+  .invitation-replay-button span,
+  .invitation-custom-button span,
+  .invitation-reset-label {
+    display: none;
+  }
+
+  .opening-plaque {
+    --plaque-scale: 0.68;
+  }
+}
+
+.parchment-grain {
+  background-color: #f7f3ea !important;
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(201, 168, 107, 0.1), transparent 34%),
+    radial-gradient(ellipse at 90% 45%, rgba(63, 79, 56, 0.045), transparent 42%),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.52), transparent 42%, rgba(224, 211, 187, 0.13)) !important;
+}
+
+.sage-paper-door {
+  background-color: #83866c !important;
+  background-image:
+    radial-gradient(ellipse at 50% 20%, rgba(155, 132, 82, 0.16), transparent 55%),
+    linear-gradient(135deg, #24372d 0%, #14251e 48%, #1d3026 100%);
+}
+
+.opening-door-panel {
+  isolation: isolate;
+}
+
+.opening-door-panel > svg {
+  display: none;
+}
+
+.opening-door-panel::before {
+  position: absolute;
+  z-index: 3;
+  inset: 14px 12px;
+  border: 1px solid rgba(198, 165, 104, 0.7);
+  box-shadow:
+    inset 0 0 0 4px rgba(198, 165, 104, 0.08),
+    0 0 36px rgba(0, 0, 0, 0.14);
+  content: "";
+  pointer-events: none;
+}
+
+.opening-door-panel::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(231, 213, 171, 0.07), transparent 55%),
+    repeating-linear-gradient(105deg, transparent 0 10px, rgba(255, 255, 255, 0.012) 11px, transparent 12px);
+  content: "";
+  pointer-events: none;
+}
+
+.opening-reference-cover::before {
+  display: none;
+}
+
+.opening-reference-cover > svg,
+.opening-reference-cover::after {
+  display: none;
+}
+
+.royal-seal {
+  width: 154px;
+  height: 154px;
+  border: 1px solid #c6a568;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 26%, rgba(96, 119, 88, 0.68), transparent 56%),
+    linear-gradient(145deg, #314737, #15261e 72%);
+  box-shadow:
+    0 16px 38px rgba(8, 16, 11, 0.34),
+    inset 0 0 0 5px rgba(198, 165, 104, 0.12);
+  color: #e7d5ad;
+}
+
+.royal-seal::before {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(219, 194, 142, 0.62);
+  border-radius: 50%;
+  content: "";
+}
+
+.royal-seal-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.royal-seal-monogram {
+  font-size: 38px;
+  line-height: 1;
+  color: #f0e2c2;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.royal-seal-monogram span {
+  padding-inline: 2px;
+  font-size: 0.58em;
+  color: #c6a568;
+}
+
+.royal-seal-label {
+  margin-top: 12px;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d6c49e;
+}
+
+.hero-stage {
+  background:
+    radial-gradient(ellipse at 0% 66%, rgba(66, 87, 67, 0.09), transparent 32%),
+    radial-gradient(ellipse at 100% 34%, rgba(177, 139, 103, 0.1), transparent 33%),
+    linear-gradient(160deg, #faf7ef 0%, #f5f0e5 54%, #eee6d6 100%);
+}
+
+.hero-stage::before {
+  position: absolute;
+  z-index: 10;
+  inset: 11px;
+  border: 1px solid rgba(168, 132, 72, 0.48);
+  content: "";
+  pointer-events: none;
+}
+
+.hero-valance {
+  display: block;
+}
+
+.hero-artwork {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 900ms ease 900ms;
+  pointer-events: none;
+}
+
+.hero-artwork.is-visible {
+  opacity: 1;
+}
+
+.hero-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center;
+}
+
+.hero-image-mode::before {
+  display: none;
+}
+
+.hero-image-mode .hero-botanical-engraving,
+.hero-image-mode .hero-garden-art,
+.hero-image-mode .hero-valance {
+  display: none;
+}
+
+.hero-curtain-layer {
+  display: block;
+}
+
+.hero-curtain-layer .silk-pleats {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #eadcc7 0,
+      #f7efe3 9px,
+      #d8c4a8 18px,
+      #c8b08d 27px,
+      #eadcc7 38px
+    ) !important;
+  box-shadow: inset 0 0 34px rgba(107, 78, 42, 0.2) !important;
+  border-color: rgba(192, 155, 95, 0.75) !important;
+}
+
+.hero-left-curtain {
+  clip-path: polygon(0 0, 100% 0, 84% 20%, 65% 52%, 100% 74%, 100% 100%, 0 100%);
+  filter: drop-shadow(8px 7px 10px rgba(67, 50, 29, 0.22));
+}
+
+.hero-right-curtain {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 74%, 35% 52%, 16% 20%);
+  filter: drop-shadow(-8px 7px 10px rgba(67, 50, 29, 0.22));
+}
+
+.hero-copy {
+  z-index: 11;
+  padding-top: clamp(140px, 22vh, 205px);
+}
+
+.hero-invocation {
+  color: #6d5940;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+
+.hero-header {
+  color: #6d5940;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(18px, 5vw, 26px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.hero-family-line {
+  font-size: 9px;
+}
+
+.hero-details {
+  max-width: 88vw;
+  line-height: 1.35;
+}
+
+.hero-name {
+  color: #23392d;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.hero-botanical-engraving {
+  display: none;
+}
+
+.hero-botanical-engraving svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-garden-art {
+  position: absolute;
+  z-index: 9;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: min(45vh, 340px);
+  margin: 0;
+  text-align: center;
+}
+
+.hero-garden-illustration {
+  display: block;
+  height: 100%;
+  object-fit: fill;
+}
+
+.hero-garden-art::before {
+  display: none;
+}
+
+.hero-garden-art .animate-bounce {
+  display: none;
+}
+
+.invitation-shell main .rounded-2xl {
+  border-radius: 12px !important;
+  box-shadow: 0 8px 26px rgba(48, 39, 27, 0.055) !important;
+}
+
+.invitation-shell main .rounded-xl {
+  border-radius: 8px !important;
+}
+
+.floral-editorial-art {
+  display: none;
+}
+
+.floral-slide {
+  isolation: isolate;
+}
+
+.floral-slide::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(255, 255, 255, 0.48), transparent 43%),
+    linear-gradient(0deg, rgba(42, 48, 36, 0.12), transparent 62%);
+  content: "";
+  pointer-events: none;
+}
+
+.floral-slide-caption {
+  border: 0 !important;
+  border-top: 1px solid rgba(184, 151, 94, 0.7) !important;
+  border-radius: 0 !important;
+  background: rgba(250, 247, 239, 0.88) !important;
+  backdrop-filter: blur(8px);
+}
+
+@media (orientation: portrait) and (max-aspect-ratio: 10/16) {
+  .royal-seal {
+    width: clamp(126px, 39vw, 154px);
+    height: clamp(126px, 39vw, 154px);
+  }
+
+  .hero-copy {
+    padding-top: clamp(128px, 22vh, 185px);
+  }
+
+  .hero-name {
+    font-size: clamp(48px, 14vw, 64px);
+  }
+}
+
+@media (orientation: portrait) and (max-height: 620px) {
+  .hero-copy {
+    padding-top: clamp(100px, 17vh, 140px);
+  }
+
+  .hero-copy .hero-name {
+    font-size: clamp(40px, 12vw, 50px);
+  }
+
+  .hero-details {
+    font-size: 12px;
+    line-height: 1.15;
+  }
+
+}
